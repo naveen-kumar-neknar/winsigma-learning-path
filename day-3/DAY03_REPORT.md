@@ -1,66 +1,57 @@
-# Day 03: Spring Core and REST Service Skeleton
+# Day 03 – Spring Core and REST Service Skeleton
 
-## Training objectives
+## What I Learned
 
-Build a small Spring Boot REST API and practise Spring beans, constructor injection, layered packages, DTOs and HTTP status codes.
+- Today I learned about Spring Boot and how you can use it to build a backend.
+- I got the basic idea of IoC and Spring beans. I know that Spring creates the objects and looks after them.
+- I learned about constructor injection and how you can pass one class object into another class via its constructor.
+- I get why we have the various layers (Controller, Service, Repository) rather than just writing everything in one place.
+- I learned about DTOs and how we can use different classes to receive data from the user and then send the data back to the user.
+- I also learned how application.properties is used to configure our Spring Boot application.
 
-## Concepts learned
+## What I Implemented
 
-- Spring creates and connects classes marked as beans.
-- Constructor injection makes each class's dependencies clear.
-- A controller handles HTTP requests, a service contains the work, and a repository stores data.
-- Request DTOs carry input, while response DTOs control the data returned by the API.
-- Bean Validation checks customer input before it reaches the service.
+- Created a Spring Boot project to manage customer details.
+- Created various packages for Controller, Service, Repository, Model and DTO.
+- Worked on the customer CRUD (create, read, update, delete) operations whereby we can add a new customer, view a customer's details, update a customer and delete a customer.
+- Used an ArrayList to hold the customer data. We're not using any database for this.
+- Added validation for customer name and email so that users can't submit blank or invalid details.
+- Connected up the Controller to the Service and the Service to the Repository via constructor injection.
+- Added HTTP status codes to indicate whether an operation was successful or whether an error had occurred.
+- Created OpenAPI spec for the Customer API.
+- Configured Swagger UI so that we can open up the API documentation and play with the endpoints.
 
-## Project architecture
+## API Endpoints
 
-The application uses the controller-service-repository pattern. The repository keeps customers in a Java list, so data lasts only while the application is running.
-
-## Package structure
-
-- `com.example.customerapi` starts the application.
-- `controller` contains the REST endpoints.
-- `service` contains customer operations and maps models to response DTOs.
-- `repository` stores and finds customers in memory.
-- `model` contains the Customer object.
-- `dto` contains the request and response objects.
-
-## API endpoints
-
-| Method | Path | Result |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/customers` | Returns all customers (200) |
-| GET | `/customers/{id}` | Returns one customer (200), or not found (404) |
-| POST | `/customers` | Creates a customer (201), or rejects invalid input (400) |
-| PUT | `/customers/{id}` | Updates a customer (200), or returns 400/404 |
-| DELETE | `/customers/{id}` | Deletes a customer (204), or returns not found (404) |
+| GET | `/customers` | To get all customer details |
+| GET | `/customers/{id}` | To get a customer using their ID |
+| POST | `/customers` | To add a new customer |
+| PUT | `/customers/{id}` | To update customer details |
+| DELETE | `/customers/{id}` | To delete a customer |
 
-Customer input needs a non-blank name and a non-blank valid email address. Swagger UI is available at `/swagger-ui.html` while the application is running. The OpenAPI YAML file is `openapi.yaml` in the Day 03 project folder.
+## Testing
 
-## Dependency injection
+- Having finished the implementation I just ran `mvn clean test` to check that all was well.
+- Checked that I could add a customer and get the customer details.
+- Tested the update and delete operations.
+- Also checked what happens when I supply invalid customer details.
+- Tried the API with a customer ID that doesn't exist.
+- All the tests passed with no failures.
 
-The controller receives `CustomerService` in its constructor. The service receives `CustomerRepository` in its constructor. Spring detects these classes through `@RestController`, `@Service` and `@Repository` and supplies the dependencies.
+## What I Understood
 
-## DTOs
+- While doing this task I've now got a good understanding of how the Controller, the Service and the Repository work together when you send a request to an API.
+- I was initially learning about dependency injection in a purely theoretical sense. Only after I'd actually gone and implemented it did I get a real feel for how Spring goes about wiring up the classes that it needs.
+- I now understand why we use DTOs rather than just sending our model object in every API response.
+- I also got a feel for how a real backend project's REST APIS are structured.
+- Overall this exercise has helped me get a bit more comfortable with Spring Boot and its basic architecture.
 
-`CustomerRequest` accepts the name and email and checks them with Bean Validation. `CustomerResponse` returns the generated ID with the name and email. The internal Customer model is not used as the HTTP response.
+## Self-Quiz
 
-## Testing results
-
-`mvn clean test` completed successfully: 3 tests ran, with 0 failures and 0 errors. The integration tests cover the CRUD flow, missing customer responses and invalid input.
-
-## Challenges and solutions
-
-The API already had the basic CRUD flow. The remaining work was adding input validation, documenting the validation errors and checking missing-customer behavior in tests.
-
-## Learning outcomes
-
-I practised how a request moves from the controller to the service and repository, how constructor injection connects Spring beans, and how to return simple HTTP results for successful and invalid requests.
-
-## Self-quiz
-
-1. What job does the controller do in this project?
-2. Why does the service receive its repository through a constructor?
-3. What is the difference between `CustomerRequest` and `CustomerResponse`?
-4. Which HTTP status is returned when a new customer is created?
-5. What happens to the in-memory customer data when the application stops?
+1. What is the Controller's use in our project?
+2. Why are we using constructor injection rather than manually creating the objects?
+3. What's the difference between a CustomerRequest and a CustomerResponse?
+4. What HTTP method are we using to update the customer details?
+5. Where are we storing the customer data in this project?
