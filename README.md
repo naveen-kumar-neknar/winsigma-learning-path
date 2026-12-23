@@ -9,7 +9,7 @@ Backend Engineering Training Repository
 | [Day-01](https://github.com/naveen-kumar-neknar/winsigma-learning-path/tree/main/Day-01) | Git and GitHub | Completed |
 | [Day-02](https://github.com/naveen-kumar-neknar/winsigma-learning-path/tree/main/day-2) | Java Backend Development | Completed |
 | [Day-03](day-3/) | Spring Core and REST Service Skeleton | Completed |
-| Day-04 | REST Design and Validation | Completed |
+| [Day-04](https://github.com/naveen-kumar-neknar/winsigma-learning-path/tree/main/day-4) | REST Design and Validation | Completed |
 
 ## Repository Structure
 
