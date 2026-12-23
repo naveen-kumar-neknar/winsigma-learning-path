@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Customer API - Day 4",
+    "description": "Practice validation, search, pagination and standard response errors.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "customerId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alex Green\",\n  \"email\": \"alex@example.com\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/customers"
+      }
+    },
+    {
+      "name": "List customers - search and page",
+      "request": { "method": "GET", "url": "{{baseUrl}}/customers?name=alex&page=0&size=10" }
+    },
+    {
+      "name": "Find customer by id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/customers/{{customerId}}" }
+    },
+    {
+      "name": "Invalid customer - expect 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"  \",\n  \"email\": \"not-an-email\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/customers"
+      }
+    },
+    {
+      "name": "Invalid page size - expect 400",
+      "request": { "method": "GET", "url": "{{baseUrl}}/customers?page=-1" }
+    },
+    {
+      "name": "Missing customer - expect 404",
+      "request": { "method": "GET", "url": "{{baseUrl}}/customers/99999" }
+    }
+  ]
+}
